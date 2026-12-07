@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aditya Kirana & General Stores — Bus Booking & Agent System</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-dark: #093256;
+    --accent: #0d9488;
+    --accent-dark: #0f766e;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --warning: #b45309;
+    --danger: #b91c1c;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 14px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.2px; }
+  .brand p { font-size: 0.8rem; opacity: 0.9; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.15s ease;
+    text-decoration: none;
+  }
+  .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-whatsapp { background: #16a34a; color: #fff; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .btn-header-light { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
+
+  .container { max-width: 1240px; margin: 18px auto 0; padding: 0 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+
+  .form-group { margin-bottom: 12px; }
+  label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: #1e293b; }
+  input, select, textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 0.9rem;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+  }
+
+  .time-badge {
+    display: inline-block;
+    margin-top: 5px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .dir-toggle { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .dir-btn {
+    flex: 1;
+    min-width: 210px;
+    padding: 11px 14px;
+    border: 2px solid var(--border);
+    border-radius: 9px;
+    background: #f8fafc;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .dir-btn.active {
+    border-color: var(--primary);
+    background: #eff6ff;
+    color: var(--primary-dark);
+  }
+
+  .passenger-card {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 9px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .badge-sleeper { background: #fef3c7; color: #92400e; }
+  .badge-seater { background: #dbeafe; color: #1e40af; }
+  .badge-paid { background: #dcfce7; color: #166534; }
+  .badge-unpaid { background: #fee2e2; color: #991b1b; }
+
+  .agent-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .tab-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+  }
+  .stat-box .val { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
+  .stat-box .lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 10px; }
+  th, td { border: 1px solid var(--border); padding: 8px 9px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; color: var(--primary-dark); }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 100;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 12px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .msg-box {
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: monospace;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    max-height: 280px;
+    overflow-y: auto;
+    margin: 10px 0;
+  }
+
+  .ticket-slip {
+    border: 2px solid var(--primary-dark);
+    border-radius: 10px;
+    padding: 16px;
+    background: #fff;
+  }
+  .ticket-slip-head {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px dashed var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  @media print {
+    header, .no-print, .agent-tabs, .dir-toggle, .header-actions { display: none !important; }
+    body { background: #fff; padding: 0; font-size: 11pt; }
+    .card { box-shadow: none; border: none; padding: 0; margin: 0; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    @page { size: A4 portrait; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🚌 Aditya Kirana &amp; General Stores — Bus Booking</h1>
+      <p>Agent: Sandeep Kharade | WhatsApp: 7011674764 | UPI: 7011674764@okbizaxis</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-header-light btn-sm" onclick="copyBookingLink()">📋 Copy Booking Link</button>
+      <button class="btn btn-whatsapp btn-sm" onclick="shareBookingLinkWhatsApp()">📲 Share Link on WhatsApp</button>
+      <button class="btn btn-outline btn-sm" id="authToggleBtn" onclick="handleAuthClick()">🔐 Agent Portal</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- PUBLIC PASSENGER BOOKING REQUEST SECTION -->
+  <section id="publicSection" class="card">
+    <div class="card-title">
+      <span>📝 Passenger Seat Booking Request Form</span>
+      <span class="badge badge-seater">Direct Request to Sandeep Kharade (7011674764)</span>
+    </div>
+
+    <div class="dir-toggle">
+      <button type="button" class="dir-btn active" id="pubDirM2S" onclick="setPublicDirection('M2S')">
+        Mumbai to Shirala (49 Stops)
+      </button>
+      <button type="button" class="dir-btn" id="pubDirS2M" onclick="setPublicDirection('S2M')">
+        Shirala to Mumbai (50 Stops)
+      </button>
+    </div>
+
+    <form id="publicBookingForm" onsubmit="submitPublicRequest(event)">
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="pubDate">Journey Date *</label>
+          <input type="date" id="pubDate" required />
+        </div>
+        <div class="form-group">
+          <label for="pubMobile">WhatsApp / Mobile Number (10 digits) *</label>
+          <input type="tel" id="pubMobile" pattern="[0-9]{10}" maxlength="10" placeholder="98XXXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label for="pubContactName">Primary Contact / Customer Name *</label>
+          <input type="text" id="pubContactName" placeholder="Full Name" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="pubBoarding">Boarding Point (Select from Route) *</label>
+          <select id="pubBoarding" required onchange="onPublicBoardingChange()"></select>
+          <span class="time-badge" id="pubBoardingTime">Time: --:--</span>
+        </div>
+        <div class="form-group">
+          <label for="pubDropping">Dropping Point (Select Subsequent Stop) *</label>
+          <select id="pubDropping" required onchange="onPublicDroppingChange()"></select>
+          <span class="time-badge" id="pubDroppingTime">Time: --:--</span>
+        </div>
+      </div>
+
+      <div class="card" style="background:#f8fafc; margin-top:6px;">
+        <div class="card-title" style="font-size:0.95rem; margin-bottom:8px;">
+          <span>How many seats do you need? (Select 0 if not required)</span>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="pubSleeperCount">🛏️ Number of Sleeper Seats</label>
+            <select id="pubSleeperCount" onchange="renderPublicPassengers()">
+              <option value="0" selected>0 (No Sleeper)</option>
+              <option value="1">1 Sleeper</option>
+              <option value="2">2 Sleepers</option>
+              <option value="3">3 Sleepers</option>
+              <option value="4">4 Sleepers</option>
+              <option value="5">5 Sleepers</option>
+              <option value="6">6 Sleepers</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pubSeaterCount">💺 Number of Seater / Sitting Seats</label>
+            <select id="pubSeaterCount" onchange="renderPublicPassengers()">
+              <option value="0" selected>0 (No Seater)</option>
+              <option value="1">1 Seater</option>
+              <option value="2">2 Seaters</option>
+              <option value="3">3 Seaters</option>
+              <option value="4">4 Seaters</option>
+              <option value="5">5 Seaters</option>
+              <option value="6">6 Seaters</option>
+            </select>
+          </div>
+        </div>
+        <div id="pubPassengerSlots"></div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:12px;">
+        <button type="submit" class="btn btn-whatsapp">
+          📲 Submit Request &amp; Send to WhatsApp (7011674764)
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- PIN-PROTECTED AGENT PORTAL -->
+  <section id="agentSection" style="display:none;">
+    <div class="agent-tabs no-print">
+      <button class="tab-btn active" data-tab="dashboard" onclick="switchAgentTab('dashboard')">📊 Dashboard</button>
+      <button class="tab-btn" data-tab="direct" onclick="switchAgentTab('direct')">📞 Direct Call Booking</button>
+      <button class="tab-btn" data-tab="requests" onclick="switchAgentTab('requests')">📥 Pending Requests (<span id="pendingBadgeCount">0</span>)</button>
+      <button class="tab-btn" data-tab="quotas" onclick="switchAgentTab('quotas')">🎟️ Manage Quotas</button>
+      <button class="tab-btn" data-tab="reports" onclick="switchAgentTab('reports')">📑 Reports &amp; Manifests</button>
+      <button class="tab-btn" data-tab="settings" onclick="switchAgentTab('settings')">⚙️ PIN &amp; Agency Fares</button>
+    </div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <div id="tab-dashboard" class="card agent-tab-panel">
+      <div class="card-title">
+        <span>📊 Confirmed Bookings &amp; Live Overview</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="openQrModal()">🔳 View / Share UPI QR</button>
+          <button class="btn btn-primary btn-sm" onclick="exportBackupJSON()">💾 Backup JSON</button>
+          <label class="btn btn-outline btn-sm" style="margin:0;">
+            📂 Restore JSON <input type="file" accept=".json" style="display:none;" onchange="restoreBackupJSON(event)" />
+          </label>
+        </div>
+      </div>
+      <div class="grid-4" id="dashboardStats"></div>
+      <div style="overflow-x:auto; margin-top:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Date &amp; Route</th>
+              <th>Travels</th>
+              <th>Customer &amp; Phone</th>
+              <th>Boarding → Dropping</th>
+              <th>Seats (Type &amp; No.)</th>
+              <th>Fare &amp; Payment</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="confirmedBookingsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: DIRECT / PHONE-CALL BOOKING -->
+    <div id="tab-direct" class="card agent-tab-panel" style="display:none;">
+      <div class="card-title"><span>📞 Direct / Phone-Call Seat Allocation</span></div>
+      <form id="directBookingForm" onsubmit="submitDirectBooking(event)">
+        <div class="grid-4">
+          <div class="form-group">
+            <label for="dirDate">Journey Date *</label>
+            <input type="date" id="dirDate" required onchange="refreshDirectFareDefault()" />
+          </div>
+          <div class="form-group">
+            <label for="dirDirection">Route Direction *</label>
+            <select id="dirDirection" onchange="onDirectDirectionChange()">
+              <option value="M2S">Mumbai to Shirala (49 Stops)</option>
+              <option value="S2M">Shirala to Mumbai (50 Stops)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dirTravels">Travel Agency *</label>
+            <select id="dirTravels" onchange="refreshDirectFareDefault()">
+              <option value="Prisha Travels">Prisha Travels</option>
+              <option value="Suyash Travels">Suyash Travels</option>
+              <option value="Kohinoor Travels">Kohinoor Travels</option>
+              <option value="Mahakal Travels">Mahakal Travels</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dirMobile">Customer Mobile (10 digits) *</label>
+            <input type="tel" id="dirMobile" pattern="[0-9]{10}" maxlength="10" placeholder="98XXXXXXXX" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="dirBoarding">Boarding Point *</label>
+            <select id="dirBoarding" required onchange="onDirectBoardingChange()"></select>
+            <span class="time-badge" id="dirBoardingTime">Time: --:--</span>
+          </div>
+          <div class="form-group">
+            <label for="dirDropping">Dropping Point *</label>
+            <select id="dirDropping" required onchange="onDirectDroppingChange()"></select>
+            <span class="time-badge" id="dirDroppingTime">Time: --:--</span>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="dirCustomerName">Customer Name *</label>
+            <input type="text" id="dirCustomerName" placeholder="Customer Full Name" required />
+          </div>
+          <div class="form-group">
+            <label for="dirSleeperCount">Sleeper Seat Count</label>
+            <select id="dirSleeperCount" onchange="renderDirectPassengerSeats()">
+              <option value="0">0</option>
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dirSeaterCount">Seater Seat Count</label>
+            <select id="dirSeaterCount" onchange="renderDirectPassengerSeats()">
+              <option value="0" selected>0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="dirPassengerSeatsContainer"></div>
+
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="form-group">
+            <label for="dirTotalFare">Total Ticket Fare (₹) — Editable *</label>
+            <input type="number" id="dirTotalFare" min="0" step="1" required />
+          </div>
+          <div class="form-group">
+            <label for="dirPayStatus">Payment Status *</label>
+            <select id="dirPayStatus">
+              <option value="Paid">Paid</option>
+              <option value="Unpaid">Unpaid</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dirPayMode">Payment Mode *</label>
+            <select id="dirPayMode">
+              <option value="Online (QR/UPI)">Online (QR/UPI)</option>
+              <option value="Offline (Cash)">Offline (Cash)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">✅ Confirm Ticket &amp; Generate WhatsApp / PDF</button>
+      </form>
+    </div>
+
+    <!-- TAB 3: PENDING REQUESTS -->
+    <div id="tab-requests" class="card agent-tab-panel" style="display:none;">
+      <div class="card-title"><span>📥 Pending Passenger Booking Requests</span></div>
+      <div id="pendingRequestsList"></div>
+    </div>
+
+    <!-- TAB 4: MANAGE QUOTAS -->
+    <div id="tab-quotas" class="card agent-tab-panel" style="display:none;">
+      <div class="card-title"><span>🎟️ Seat Quota Management (Single or Multi-Day 10–15 Days)</span></div>
+      <form id="quotaForm" onsubmit="saveQuotaRange(event)">
+        <div class="grid-4">
+          <div class="form-group">
+            <label for="qTravels">Travel Agency *</label>
+            <select id="qTravels">
+              <option value="Prisha Travels">Prisha Travels</option>
+              <option value="Suyash Travels">Suyash Travels</option>
+              <option value="Kohinoor Travels">Kohinoor Travels</option>
+              <option value="Mahakal Travels">Mahakal Travels</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="qDirection">Route Direction *</label>
+            <select id="qDirection">
+              <option value="M2S">Mumbai to Shirala</option>
+              <option value="S2M">Shirala to Mumbai</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="qFromDate">From Date *</label>
+            <input type="date" id="qFromDate" required />
+          </div>
+          <div class="form-group">
+            <label for="qToDate">To Date (e.g. 10–15 days) *</label>
+            <input type="date" id="qToDate" required />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="qSleeper">Sleeper Quota per Day</label>
+            <input type="number" id="qSleeper" min="0" value="15" required />
+          </div>
+          <div class="form-group">
+            <label for="qSeater">Seater Quota per Day</label>
+            <input type="number" id="qSeater" min="0" value="20" required />
+          </div>
+          <div class="form-group" style="display:flex; align-items:flex-end;">
+            <button type="submit" class="btn btn-accent" style="width:100%;">💾 Save / Update Quota</button>
+          </div>
+        </div>
+      </form>
+      <div style="overflow-x:auto; margin-top:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Direction</th>
+              <th>Travels</th>
+              <th>Sleeper (Booked / Total / Left)</th>
+              <th>Seater (Booked / Total / Left)</th>
+            </tr>
+          </thead>
+          <tbody id="quotaSummaryTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 5: REPORTS & MANIFESTS -->
+    <div id="tab-reports" class="card agent-tab-panel" style="display:none;">
+      <div class="card-title">
+        <span>📑 Daily / Historical Reports &amp; Manager Manifest</span>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="window.print()">📄 Print A4 / Save PDF Report</button>
+          <button class="btn btn-whatsapp btn-sm" onclick="copyManagerManifest()">📲 Copy WhatsApp Manifest for Manager</button>
+          <button class="btn btn-outline btn-sm" onclick="exportCSV()">📊 Export CSV</button>
+        </div>
+      </div>
+
+      <div class="grid-3 no-print">
+        <div class="form-group">
+          <label for="repDate">Report Date</label>
+          <input type="date" id="repDate" onchange="renderReports()" />
+        </div>
+        <div class="form-group">
+          <label for="repDirection">Route Direction</label>
+          <select id="repDirection" onchange="renderReports()">
+            <option value="ALL">All Directions</option>
+            <option value="M2S">Mumbai to Shirala</option>
+            <option value="S2M">Shirala to Mumbai</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="repTravels">Travel Agency</label>
+          <select id="repTravels" onchange="renderReports()">
+            <option value="ALL">All 4 Travels</option>
+            <option value="Prisha Travels">Prisha Travels</option>
+            <option value="Suyash Travels">Suyash Travels</option>
+            <option value="Kohinoor Travels">Kohinoor Travels</option>
+            <option value="Mahakal Travels">Mahakal Travels</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-4" id="reportSummaryCards"></div>
+
+      <div style="overflow-x:auto; margin-top:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Travels</th>
+              <th>Direction</th>
+              <th>Passenger &amp; Age/Gender</th>
+              <th>Seat No. &amp; Type</th>
+              <th>Boarding (Time)</th>
+              <th>Dropping (Time)</th>
+              <th>Fare</th>
+              <th>Payment</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 6: SETTINGS (PIN & AGENCY FARES) -->
+    <div id="tab-settings" class="card agent-tab-panel" style="display:none;">
+      <div class="card-title"><span>⚙️ Agent PIN &amp; Default Travel Agency Fares</span></div>
+      <div class="grid-2">
+        <div class="card" style="background:#f8fafc;">
+          <div class="card-title" style="font-size:0.95rem;">🔑 Change Agent PIN</div>
+          <form onsubmit="changeAgentPin(event)">
+            <div class="form-group">
+              <label for="curPinInput">Current PIN</label>
+              <input type="password" id="curPinInput" maxlength="8" required />
+            </div>
+            <div class="form-group">
+              <label for="newPinInput">New PIN (4–8 digits)</label>
+              <input type="password" id="newPinInput" minlength="4" maxlength="8" pattern="[0-9]+" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Update PIN</button>
+          </form>
+        </div>
+
+        <div class="card" style="background:#f8fafc;">
+          <div class="card-title" style="font-size:0.95rem;">💰 Default Sleeper &amp; Seater Fares per Travels (₹)</div>
+          <form id="agencyFaresForm" onsubmit="saveAgencyFares(event)">
+            <div id="agencyFareInputs"></div>
+            <button type="submit" class="btn btn-accent" style="margin-top:8px;">💾 Save Agency Fares</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PIN LOGIN MODAL -->
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-header">
+      <h3>🔐 Agent Portal Login</h3>
+      <button class="close-btn" onclick="closeModal('pinModal')">&times;</button>
+    </div>
+    <form onsubmit="verifyPin(event)">
+      <div class="form-group">
+        <label for="loginPinInput">Enter Security PIN (Default: 1234)</label>
+        <input type="password" id="loginPinInput" maxlength="8" placeholder="••••" required autofocus />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Agent Portal</button>
+    </form>
+  </div>
+</div>
+
+<!-- CONFIRMATION / MESSAGE / TICKET MODAL -->
+<div class="modal-backdrop" id="actionModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="actionModalTitle">Booking Confirmation</h3>
+      <button class="close-btn" onclick="closeModal('actionModal')">&times;</button>
+    </div>
+    <div id="actionModalBody"></div>
+  </div>
+</div>
+
+<script>
+const BUSINESS = {
+  agentName: "Sandeep Kharade",
+  phone: "7011674764",
+  waCode: "917011674764",
+  upiId: "7011674764@okbizaxis",
+  merchant: "Aditya Kirana & General Stores"
+};
+
+const AGENCIES = ["Prisha Travels", "Suyash Travels", "Kohinoor Travels", "Mahakal Travels"];
+
+const TIMETABLE = {
+  M2S: [
+    { stop: "01. Wadi Bandar Masjid Bander Kalyan Street", time: "06:20 PM" },
+    { stop: "02. Ghatkopar (E) Bus Depo Highway", time: "07:00 PM" },
+    { stop: "03. Vikroli E Pravin HTL", time: "07:20 PM" },
+    { stop: "04. Kanjurmarg (W) Kanjurgav Bus Stop", time: "07:30 PM" },
+    { stop: "05. Bhandup Pumping", time: "07:44 PM" },
+    { stop: "06. Mulund Check Naka LBS Road Archana Hotel", time: "08:00 PM" },
+    { stop: "07. Thane Cadbury / Nitin Company / Teen Hath Naka", time: "08:20 PM" },
+    { stop: "08. Kalwa Naka Shivaji Hospital", time: "08:30 PM" },
+    { stop: "09. Vitava", time: "08:35 PM" },
+    { stop: "10. Airoli (Mukund Company Gate)", time: "08:50 PM" },
+    { stop: "11. Digha Talav", time: "08:55 PM" },
+    { stop: "12. Airoli Naka Opp Airoli Station", time: "09:00 PM" },
+    { stop: "13. Airoli Bharat Bijli Bus Stop", time: "09:01 PM" },
+    { stop: "14. Rabale Talao Police Chouki", time: "09:10 PM" },
+    { stop: "15. Navshil Naka", time: "09:11 PM" },
+    { stop: "16. Ghansoli Naka", time: "09:20 PM" },
+    { stop: "17. Ghansoli Varishta Hotel", time: "09:21 PM" },
+    { stop: "18. Teen Tanki Kopar Khairane", time: "09:29 PM" },
+    { stop: "19. Koparkhairane (W) Gulab Sons Dairy", time: "09:30 PM" },
+    { stop: "20. Bankavde Gav", time: "09:35 PM" },
+    { stop: "21. Vashi - Hotel Blue Diamond", time: "09:40 PM" },
+    { stop: "22. Sanpada Bridge End Opp Lokmat", time: "09:45 PM" },
+    { stop: "23. Nerul LP DY Patil College", time: "10:20 PM" },
+    { stop: "24. CBD Belapur Below Bridge Ending", time: "10:30 PM" },
+    { stop: "25. Kharghar - Hiranandani Opp 3 Star Hotel", time: "10:40 PM" },
+    { stop: "26. Kamothe Signal", time: "10:45 PM" },
+    { stop: "27. Kalamboli McDonald's", time: "10:59 PM" },
+    { stop: "28. Karad", time: "05:00 AM" },
+    { stop: "29. Wathar", time: "05:30 AM" },
+    { stop: "30. Kasegaon", time: "05:45 AM" },
+    { stop: "31. Kedarwadi", time: "06:00 AM" },
+    { stop: "32. Kalamwadi", time: "06:10 AM" },
+    { stop: "33. Bhatavde", time: "06:15 AM" },
+    { stop: "34. Wategaon", time: "06:35 AM" },
+    { stop: "35. Pachumbri Phata", time: "06:40 AM" },
+    { stop: "36. Bambavade", time: "06:45 AM" },
+    { stop: "37. Takave", time: "06:55 AM" },
+    { stop: "38. Bhairavwadi", time: "07:00 AM" },
+    { stop: "39. Shivarwadi", time: "07:10 AM" },
+    { stop: "40. Shirashi", time: "07:30 AM" },
+    { stop: "41. Ambewadi", time: "07:35 AM" },
+    { stop: "42. Mahindwadi Phata", time: "07:40 AM" },
+    { stop: "43. Wakurde Budruk", time: "08:00 AM" },
+    { stop: "44. Wakurde Khurd", time: "08:10 AM" },
+    { stop: "45. Antri Budruk", time: "08:25 AM" },
+    { stop: "46. Antri Khurd", time: "08:30 AM" },
+    { stop: "47. Padliwadi", time: "08:45 AM" },
+    { stop: "48. Padali", time: "08:50 AM" },
+    { stop: "49. Shirala", time: "09:00 AM" }
+  ],
+  S2M: [
+    { stop: "01. Shirala", time: "05:30 PM" },
+    { stop: "02. Padali", time: "05:40 PM" },
+    { stop: "03. Padliwadi", time: "05:45 PM" },
+    { stop: "04. Antri Budruk", time: "05:50 PM" },
+    { stop: "05. Antri Khurd", time: "05:55 PM" },
+    { stop: "06. Wakurde Khurd", time: "06:10 PM" },
+    { stop: "07. Wakurde Budruk", time: "06:30 PM" },
+    { stop: "08. Mahindwadi Phata", time: "06:45 PM" },
+    { stop: "09. Ambewadi", time: "06:50 PM" },
+    { stop: "10. Shirshi", time: "06:55 PM" },
+    { stop: "11. Shivarwadi", time: "07:10 PM" },
+    { stop: "12. Bhairavwadi", time: "07:15 PM" },
+    { stop: "13. Takwe", time: "07:20 PM" },
+    { stop: "14. Pachumbri Phata", time: "07:25 PM" },
+    { stop: "15. Bambavade", time: "07:30 PM" },
+    { stop: "16. Wategaon", time: "07:40 PM" },
+    { stop: "17. Bhatwade", time: "07:50 PM" },
+    { stop: "18. Kalamwadi", time: "07:55 PM" },
+    { stop: "19. Kedarwadi", time: "08:10 PM" },
+    { stop: "20. Kasegaon", time: "08:20 PM" },
+    { stop: "21. Wathar", time: "08:45 PM" },
+    { stop: "22. Karad", time: "09:00 PM" },
+    { stop: "23. Kalamboli McDonald's", time: "03:00 AM" },
+    { stop: "24. Kamothe Signal", time: "03:10 AM" },
+    { stop: "25. Kharghar - Hiranandani Opp 3 Star Hotel", time: "03:20 AM" },
+    { stop: "26. CBD Belapur Below Bridge Ending", time: "03:31 AM" },
+    { stop: "27. Nerul LP DY Patil College", time: "03:40 AM" },
+    { stop: "28. Sanpada Bridge End Opp Lokmat", time: "03:50 AM" },
+    { stop: "29. Vashi - Hotel Blue Diamond", time: "04:00 AM" },
+    { stop: "30. Bankavde Gav", time: "04:02 AM" },
+    { stop: "31. Koparkhairane (Opp Railway Station)", time: "04:10 AM" },
+    { stop: "32. Teen Tanki Kopar Khairane", time: "04:11 AM" },
+    { stop: "33. Rajdhani MSEB", time: "04:15 AM" },
+    { stop: "34. Ghansoli Varishta Hotel", time: "04:16 AM" },
+    { stop: "35. Ghansoli Naka", time: "04:20 AM" },
+    { stop: "36. Rabale Talao Police Chouki", time: "04:30 AM" },
+    { stop: "37. Mhape Flyover Bridge", time: "04:32 AM" },
+    { stop: "38. Bhandup Pumping", time: "04:35 AM" },
+    { stop: "39. Kalwa Naka Shivaji Hospital", time: "04:40 AM" },
+    { stop: "40. Thane Cadbury / Nitin Company / Teen Hath Naka", time: "04:50 AM" },
+    { stop: "41. Mulund E Mhada Signal", time: "05:00 AM" },
+    { stop: "42. Vikroli E Pravin HTL", time: "05:10 AM" },
+    { stop: "43. Ghatkopar (E) Bus Depo Highway", time: "05:20 AM" },
+    { stop: "44. Ramabai (Kamraj Nagar)", time: "05:21 AM" },
+    { stop: "45. Chembur Cheda Nagar Amar Mahal", time: "05:25 AM" },
+    { stop: "46. Sion - Vrindavan Hotel Signal Opp. Sion Railway Station", time: "06:10 AM" },
+    { stop: "47. Dadar (E) T T Bridge End", time: "06:15 AM" },
+    { stop: "48. LalBag-Parel", time: "06:20 AM" },
+    { stop: "49. Byculla Next To Vodafone Gallery", time: "06:30 AM" },
+    { stop: "50. Wadi Bandar Masjid Bander Kalyan Street", time: "06:35 AM" }
+  ]
+};
+
+const STORAGE_KEYS = {
+  pin: "akgs_bus_pin_v1",
+  fares: "akgs_bus_fares_v1",
+  bookings: "akgs_bus_bookings_v1",
+  requests: "akgs_bus_requests_v1",
+  quotas: "akgs_bus_quotas_v1"
+};
+
+let isAgentLoggedIn = false;
+let publicDir = "M2S";
+
+function todayISO() {
+  const d = new Date();
+  return d.toISOString().split("T")[0];
+}
+
+function loadData(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveData(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function getDefaultFares() {
+  const defaults = {};
+  AGENCIES.forEach(a => {
+    defaults[a] = { sleeper: 900, seater: 650 };
+  });
+  return defaults;
+}
+
+if (!localStorage.getItem(STORAGE_KEYS.pin)) saveData(STORAGE_KEYS.pin, "1234");
+if (!localStorage.getItem(STORAGE_KEYS.fares)) saveData(STORAGE_KEYS.fares, getDefaultFares());
+if (!localStorage.getItem(STORAGE_KEYS.bookings)) saveData(STORAGE_KEYS.bookings, []);
+if (!localStorage.getItem(STORAGE_KEYS.requests)) saveData(STORAGE_KEYS.requests, []);
+if (!localStorage.getItem(STORAGE_KEYS.quotas)) saveData(STORAGE_KEYS.quotas, []);
+
+function populateStopDropdowns(dir, boardSelectId, dropSelectId, boardTimeId, dropTimeId) {
+  const stops = TIMETABLE[dir];
+  const boardSel = document.getElementById(boardSelectId);
+  const dropSel = document.getElementById(dropSelectId);
+  boardSel.innerHTML = "";
+  stops.forEach((item, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = `${item.stop} (${item.time})`;
+    boardSel.appendChild(opt);
+  });
+  boardSel.value = "0";
+  updateDroppingOptions(dir, boardSelectId, dropSelectId, boardTimeId, dropTimeId);
+}
+
+function updateDroppingOptions(dir, boardSelectId, dropSelectId, boardTimeId, dropTimeId) {
+  const stops = TIMETABLE[dir];
+  const bIdx = parseInt(document.getElementById(boardSelectId).value || "0", 10);
+  const bStop = stops[bIdx] || stops[0];
+  document.getElementById(boardTimeId).textContent = `Time: ${bStop.time}`;
+
+  const dropSel = document.getElementById(dropSelectId);
+  dropSel.innerHTML = "";
+  for (let i = bIdx + 1; i < stops.length; i++) {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `${stops[i].stop} (${stops[i].time})`;
+    dropSel.appendChild(opt);
+  }
+  if (dropSel.options.length > 0) {
+    dropSel.value = dropSel.options[dropSel.options.length - 1].value;
+    const dStop = stops[parseInt(dropSel.value, 10)];
+    document.getElementById(dropTimeId).textContent = `Time: ${dStop.time}`;
+  } else {
+    document.getElementById(dropTimeId).textContent = "Time: --:--";
+  }
+}
+
+function updateSingleDropTime(dir, dropSelectId, dropTimeId) {
+  const stops = TIMETABLE[dir];
+  const dIdx = parseInt(document.getElementById(dropSelectId).value, 10);
+  if (!isNaN(dIdx) && stops[dIdx]) {
+    document.getElementById(dropTimeId).textContent = `Time: ${stops[dIdx].time}`;
+  }
+}
+
+function setPublicDirection(dir) {
+  publicDir = dir;
+  document.getElementById("pubDirM2S").classList.toggle("active", dir === "M2S");
+  document.getElementById("pubDirS2M").classList.toggle("active", dir === "S2M");
+  populateStopDropdowns(dir, "pubBoarding", "pubDropping", "pubBoardingTime", "pubDroppingTime");
+}
+
+function onPublicBoardingChange() {
+  updateDroppingOptions(publicDir, "pubBoarding", "pubDropping", "pubBoardingTime", "pubDroppingTime");
+}
+
+function onPublicDroppingChange() {
+  updateSingleDropTime(publicDir, "pubDropping", "pubDroppingTime");
+}
+
+function renderPublicPassengers() {
+  const slCount = parseInt(document.getElementById("pubSleeperCount").value || "0", 10);
+  const stCount = parseInt(document.getElementById("pubSeaterCount").value || "0", 10);
+  const container = document.getElementById("pubPassengerSlots");
+  container.innerHTML = "";
+
+  for (let i = 1; i <= slCount; i++) {
+    container.innerHTML += `
+      <div class="passenger-card">
+        <div style="margin-bottom:8px;"><span class="badge badge-sleeper">🛏️ Sleeper Passenger #${i}</span></div>
+        <div class="grid-3">
+          <input type="text" class="pub-p-name" data-type="Sleeper" placeholder="Passenger Name" required />
+          <select class="pub-p-gender" data-type="Sleeper">
+            <option value="Gents">Gents</option>
+            <option value="Ladies">Ladies</option>
+          </select>
+          <input type="number" class="pub-p-age" data-type="Sleeper" min="1" max="110" placeholder="Age" required />
+        </div>
+      </div>`;
+  }
+  for (let i = 1; i <= stCount; i++) {
+    container.innerHTML += `
+      <div class="passenger-card">
+        <div style="margin-bottom:8px;"><span class="badge badge-seater">💺 Seater Passenger #${i}</span></div>
+        <div class="grid-3">
+          <input type="text" class="pub-p-name" data-type="Seater" placeholder="Passenger Name" required />
+          <select class="pub-p-gender" data-type="Seater">
+            <option value="Gents">Gents</option>
+            <option value="Ladies">Ladies</option>
+          </select>
+          <input type="number" class="pub-p-age" data-type="Seater" min="1" max="110" placeholder="Age" required />
+        </div>
+      </div>`;
+  }
+}
+
+function buildRequestWhatsAppText(req) {
+  const pLines = req.passengers.map((p, idx) =>
+    `${idx + 1}. ${p.name} (${p.gender}, ${p.age} yrs) — [${p.seatType}]`
+  ).join("\n");
+
+  return `🚌 *New Bus Booking Request*
+*Ref ID:* ${req.id}
+*Customer:* ${req.contactName}
+*Mobile/WA:* ${req.mobile}
+*Date:* ${req.date}
+*Route:* ${req.directionLabel}
+*Boarding:* ${req.boardingStop} (${req.boardingTime})
+*Dropping:* ${req.droppingStop} (${req.droppingTime})
+*Seats Requested:* Sleeper: ${req.sleeperCount}, Seater: ${req.seaterCount}
+
+*Passengers:*
+${pLines}`;
+}
+
+function submitPublicRequest(e) {
+  e.preventDefault();
+  const slCount = parseInt(document.getElementById("pubSleeperCount").value || "0", 10);
+  const stCount = parseInt(document.getElementById("pubSeaterCount").value || "0", 10);
+  if (slCount + stCount < 1) {
+    alert("Please select at least 1 Sleeper or Seater seat.");
+    return;
+  }
+
+  const names = [...document.querySelectorAll(".pub-p-name")];
+  const genders = [...document.querySelectorAll(".pub-p-gender")];
+  const ages = [...document.querySelectorAll(".pub-p-age")];
+  const passengers = names.map((el, idx) => ({
+    name: el.value.trim(),
+    gender: genders[idx].value,
+    age: ages[idx].value,
+    seatType: el.dataset.type
+  }));
+
+  const stops = TIMETABLE[publicDir];
+  const bStop = stops[parseInt(document.getElementById("pubBoarding").value, 10)];
+  const dStop = stops[parseInt(document.getElementById("pubDropping").value, 10)];
+
+  const reqObj = {
+    id: "REQ-" + Math.floor(1000 + Math.random() * 9000),
+    createdAt: new Date().toISOString(),
+    date: document.getElementById("pubDate").value,
+    mobile: document.getElementById("pubMobile").value.trim(),
+    contactName: document.getElementById("pubContactName").value.trim(),
+    direction: publicDir,
+    directionLabel: publicDir === "M2S" ? "Mumbai to Shirala" : "Shirala to Mumbai",
+    boardingStop: bStop.stop,
+    boardingTime: bStop.time,
+    droppingStop: dStop.stop,
+    droppingTime: dStop.time,
+    sleeperCount: slCount,
+    seaterCount: stCount,
+    passengers
+  };
+
+  const list = loadData(STORAGE_KEYS.requests, []);
+  list.unshift(reqObj);
+  saveData(STORAGE_KEYS.requests, list);
+
+  const waText = buildRequestWhatsAppText(reqObj);
+  const waUrl = `https://wa.me/${BUSINESS.waCode}?text=${encodeURIComponent(waText)}`;
+
+  document.getElementById("actionModalTitle").textContent = `Request Submitted (${reqObj.id})`;
+  document.getElementById("actionModalBody").innerHTML = `
+    <p style="margin-bottom:8px;">Your booking request has been recorded. Send it directly on WhatsApp to <strong>${BUSINESS.agentName} (${BUSINESS.phone})</strong>:</p>
+    <div class="msg-box">${waText}</div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+      <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp">📲 Send Request to Agent on WhatsApp</a>
+      <button type="button" class="btn btn-outline" onclick="copyTextRaw(${JSON.stringify(waText)})">📋 Copy Request Text</button>
+    </div>
+  `;
+  openModal("actionModal");
+  window.open(waUrl, "_blank");
+
+  document.getElementById("publicBookingForm").reset();
+  document.getElementById("pubDate").value = todayISO();
+  setPublicDirection(publicDir);
+  renderPublicPassengers();
+  updatePendingBadge();
+}
+
+function handleAuthClick() {
+  if (isAgentLoggedIn) {
+    isAgentLoggedIn = false;
+    document.getElementById("agentSection").style.display = "none";
+    document.getElementById("publicSection").style.display = "block";
+    document.getElementById("authToggleBtn").textContent = "🔐 Agent Portal";
+  } else {
+    document.getElementById("loginPinInput").value = "";
+    openModal("pinModal");
+  }
+}
+
+function verifyPin(e) {
+  e.preventDefault();
+  const entered = document.getElementById("loginPinInput").value.trim();
+  const savedPin = loadData(STORAGE_KEYS.pin, "1234");
+  if (entered === savedPin) {
+    isAgentLoggedIn = true;
+    closeModal("pinModal");
+    document.getElementById("publicSection").style.display = "none";
+    document.getElementById("agentSection").style.display = "block";
+    document.getElementById("authToggleBtn").textContent = "🔓 Logout Agent";
+    initAgentWorkspace();
+  } else {
+    alert("Invalid PIN.");
+  }
+}
+
+function switchAgentTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".agent-tab-panel").forEach(p => p.style.display = "none");
+  document.getElementById(`tab-${tabName}`).style.display = "block";
+  if (tabName === "dashboard") renderDashboard();
+  if (tabName === "requests") renderPendingRequests();
+  if (tabName === "quotas") renderQuotaSummary();
+  if (tabName === "reports") renderReports();
+  if (tabName === "settings") renderSettingsPanel();
+}
+
+function initAgentWorkspace() {
+  document.getElementById("dirDate").value = todayISO();
+  document.getElementById("qFromDate").value = todayISO();
+  const next14 = new Date(Date.now() + 14 * 86400000).toISOString().split("T")[0];
+  document.getElementById("qToDate").value = next14;
+  document.getElementById("repDate").value = todayISO();
+
+  onDirectDirectionChange();
+  renderDirectPassengerSeats();
+  renderDashboard();
+  renderPendingRequests();
+  renderQuotaSummary();
+  renderReports();
+  renderSettingsPanel();
+}
+
+function onDirectDirectionChange() {
+  const dir = document.getElementById("dirDirection").value;
+  populateStopDropdowns(dir, "dirBoarding", "dirDropping", "dirBoardingTime", "dirDroppingTime");
+}
+
+function onDirectBoardingChange() {
+  const dir = document.getElementById("dirDirection").value;
+  updateDroppingOptions(dir, "dirBoarding", "dirDropping", "dirBoardingTime", "dirDroppingTime");
+}
+
+function onDirectDroppingChange() {
+  const dir = document.getElementById("dirDirection").value;
+  updateSingleDropTime(dir, "dirDropping", "dirDroppingTime");
+}
+
+function renderDirectPassengerSeats() {
+  const slCount = parseInt(document.getElementById("dirSleeperCount").value || "0", 10);
+  const stCount = parseInt(document.getElementById("dirSeaterCount").value || "0", 10);
+  const container = document.getElementById("dirPassengerSeatsContainer");
+  container.innerHTML = "";
+
+  for (let i = 1; i <= slCount; i++) {
+    container.innerHTML += `
+      <div class="passenger-card">
+        <div style="margin-bottom:8px;"><span class="badge badge-sleeper">🛏️ Sleeper #${i}</span></div>
+        <div class="grid-4">
+          <input type="text" class="dir-p-name" data-type="Sleeper" placeholder="Passenger Name" required />
+          <select class="dir-p-gender" data-type="Sleeper">
+            <option value="Gents">Gents</option>
+            <option value="Ladies">Ladies</option>
+          </select>
+          <input type="number" class="dir-p-age" data-type="Sleeper" min="1" max="110" placeholder="Age" required />
+          <input type="text" class="dir-p-seat" data-type="Sleeper" placeholder="Sleeper Seat No. (e.g. L-1, U-5)" required />
+        </div>
+      </div>`;
+  }
+  for (let i = 1; i <= stCount; i++) {
+    container.innerHTML += `
+      <div class="passenger-card">
+        <div style="margin-bottom:8px;"><span class="badge badge-seater">💺 Seater #${i}</span></div>
+        <div class="grid-4">
+          <input type="text" class="dir-p-name" data-type="Seater" placeholder="Passenger Name" required />
+          <select class="dir-p-gender" data-type="Seater">
+            <option value="Gents">Gents</option>
+            <option value="Ladies">Ladies</option>
+          </select>
+          <input type="number" class="dir-p-age" data-type="Seater" min="1" max="110" placeholder="Age" required />
+          <input type="text" class="dir-p-seat" data-type="Seater" placeholder="Seater Seat No. (e.g. S-12, 14)" required />
+        </div>
+      </div>`;
+  }
+  refreshDirectFareDefault();
+}
+
+function refreshDirectFareDefault() {
+  const agency = document.getElementById("dirTravels").value;
+  const fares = loadData(STORAGE_KEYS.fares, getDefaultFares())[agency] || { sleeper: 900, seater: 650 };
+  const slCount = parseInt(document.getElementById("dirSleeperCount").value || "0", 10);
+  const stCount = parseInt(document.getElementById("dirSeaterCount").value || "0", 10);
+  const total = (slCount * Number(fares.sleeper || 0)) + (stCount * Number(fares.seater || 0));
+  document.getElementById("dirTotalFare").value = total;
+}
+
+function isSeatAlreadyBooked(date, direction, travels, seatNo) {
+  const cleanSeat = seatNo.trim().toUpperCase();
+  if (!cleanSeat) return false;
+  const bookings = loadData(STORAGE_KEYS.bookings, []);
+  return bookings.some(b =>
+    b.status === "CONFIRMED" &&
+    b.date === date &&
+    b.direction === direction &&
+    b.travels === travels &&
+    b.passengers.some(p => (p.seatNo || "").trim().toUpperCase() === cleanSeat)
+  );
+}
+
+function submitDirectBooking(e) {
+  e.preventDefault();
+  const slCount = parseInt(document.getElementById("dirSleeperCount").value || "0", 10);
+  const stCount = parseInt(document.getElementById("dirSeaterCount").value || "0", 10);
+  if (slCount + stCount < 1) {
+    alert("Select at least 1 Sleeper or Seater seat.");
+    return;
+  }
+
+  const date = document.getElementById("dirDate").value;
+  const direction = document.getElementById("dirDirection").value;
+  const travels = document.getElementById("dirTravels").value;
+  const stops = TIMETABLE[direction];
+  const bStop = stops[parseInt(document.getElementById("dirBoarding").value, 10)];
+  const dStop = stops[parseInt(document.getElementById("dirDropping").value, 10)];
+
+  const names = [...document.querySelectorAll(".dir-p-name")];
+  const genders = [...document.querySelectorAll(".dir-p-gender")];
+  const ages = [...document.querySelectorAll(".dir-p-age")];
+  const seats = [...document.querySelectorAll(".dir-p-seat")];
+
+  const passengers = [];
+  for (let i = 0; i < names.length; i++) {
+    const seatVal = seats[i].value.trim();
+    if (isSeatAlreadyBooked(date, direction, travels, seatVal)) {
+      alert(`Seat "${seatVal}" is already booked for ${travels} on ${date}!`);
+      return;
+    }
+    passengers.push({
+      name: names[i].value.trim(),
+      gender: genders[i].value,
+      age: ages[i].value,
+      seatType: seats[i].dataset.type,
+      seatNo: seatVal
+    });
+  }
+
+  const booking = {
+    id: "TKT-" + Math.floor(10000 + Math.random() * 90000),
+    status: "CONFIRMED",
+    date,
+    direction,
+    directionLabel: direction === "M2S" ? "Mumbai to Shirala" : "Shirala to Mumbai",
+    travels,
+    customerName: document.getElementById("dirCustomerName").value.trim(),
+    mobile: document.getElementById("dirMobile").value.trim(),
+    boardingStop: bStop.stop,
+    boardingTime: bStop.time,
+    droppingStop: dStop.stop,
+    droppingTime: dStop.time,
+    sleeperCount: slCount,
+    seaterCount: stCount,
+    passengers,
+    fare: Number(document.getElementById("dirTotalFare").value || 0),
+    payStatus: document.getElementById("dirPayStatus").value,
+    payMode: document.getElementById("dirPayMode").value
+  };
+
+  const bookings = loadData(STORAGE_KEYS.bookings, []);
+  bookings.unshift(booking);
+  saveData(STORAGE_KEYS.bookings, bookings);
+
+  showBookingConfirmationModal(booking);
+  renderDashboard();
+  renderQuotaSummary();
+  renderReports();
+  document.getElementById("directBookingForm").reset();
+  document.getElementById("dirDate").value = date;
+  document.getElementById("dirDirection").value = direction;
+  onDirectDirectionChange();
+  renderDirectPassengerSeats();
+}
+
+function buildUpiLink(booking) {
+  const amt = encodeURIComponent(booking.fare || 0);
+  const pn = encodeURIComponent(BUSINESS.merchant);
+  const tn = encodeURIComponent(`Bus Ticket ${booking.id}`);
+  return `upi://pay?pa=${BUSINESS.upiId}&pn=${pn}&am=${amt}&cu=INR&tn=${tn}`;
+}
+
+function buildBilingualConfirmationText(b) {
+  const upiLink = buildUpiLink(b);
+  const seatLines = b.passengers.map(p => {
+    const labelBilingual = p.seatType === "Sleeper" ? "Sleeper/स्लीपर" : "Seater/सिटिंग";
+    return `  - ${p.name} (${p.gender}, ${p.age} yrs): ${p.seatNo} [${labelBilingual}]`;
+  }).join("\n");
+
+  return `--------------------------------------------------
+🚌 *Bus Ticket Confirmation / बस तिकीट निश्चिती*
+*${BUSINESS.merchant}*
+
+Dear *${b.customerName}*,
+Your bus ticket has been confirmed. Below are your travel details:
+(तुमचे बस तिकीट निश्चित झाले आहे. प्रवासाचा तपशील खालीलप्रमाणे:)
+
+• *Booking ID / बुकिंग आयडी:* ${b.id}
+• *Travels / ट्रॅव्हल्स:* ${b.travels}
+• *Date of Journey / प्रवासाची तारीख:* ${b.date}
+• *Route / मार्ग:* ${b.directionLabel}
+• *Seat Details / सीट तपशील:*
+${seatLines}
+• *Boarding / चढण्याचे ठिकाण:* ${b.boardingStop} at ${b.boardingTime}
+• *Dropping / उतरण्याचे ठिकाण:* ${b.droppingStop} at ${b.droppingTime}
+• *Total Fare / एकूण भाडे:* ₹${b.fare}
+• *Payment Status / पेमेंट स्थिती:* ${b.payStatus} (${b.payMode})
+
+💳 *Pay via UPI / युपीआय पेमेंट:*
+UPI ID: ${BUSINESS.upiId}
+Payee: ${BUSINESS.merchant}
+👉 *Click to Pay directly on GPay/PhonePe:*
+${upiLink}
+
+*Have a safe and comfortable journey!*
+*(आपला प्रवास सुखकर आणि सुरक्षित होवो!)*
+
+---
+*Booking Agent / बुकिंग एजंट:* ${BUSINESS.agentName}
+*Contact / संपर्क:* ${BUSINESS.phone}
+--------------------------------------------------`;
+}
+
+function showBookingConfirmationModal(b) {
+  const msgText = buildBilingualConfirmationText(b);
+  const cleanPhone = b.mobile.replace(/\D/g, "");
+  const waHref = `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(msgText)}`;
+
+  document.getElementById("actionModalTitle").textContent = `Confirmed: ${b.id}`;
+  document.getElementById("actionModalBody").innerHTML = `
+    <div class="msg-box">${msgText}</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+      <a href="${waHref}" target="_blank" rel="noopener" class="btn btn-whatsapp">📲 Send Bilingual WhatsApp</a>
+      <button type="button" class="btn btn-outline" onclick="copyTextRaw(${JSON.stringify(msgText)})">📋 Copy Message</button>
+      <button type="button" class="btn btn-primary" onclick="printTicketSlip('${b.id}')">🖨️ Print / Save Ticket PDF</button>
+    </div>
+    <div id="printableTicketArea">${renderTicketSlipHTML(b)}</div>
+  `;
+  openModal("actionModal");
+}
+
+function renderTicketSlipHTML(b) {
+  const upiLink = buildUpiLink(b);
+  const rows = b.passengers.map(p =>
+    `<tr><td>${p.name}</td><td>${p.gender} / ${p.age}</td><td>${p.seatType}</td><td><strong>${p.seatNo}</strong></td></tr>`
+  ).join("");
+  return `
+    <div class="ticket-slip">
+      <div class="ticket-slip-head">
+        <div>
+          <h4>${BUSINESS.merchant}</h4>
+          <p style="font-size:0.8rem; color:#475569;">Agent: ${BUSINESS.agentName} | Mob: ${BUSINESS.phone}</p>
+        </div>
+        <div style="text-align:right;">
+          <strong>${b.id}</strong><br/>
+          <span style="font-size:0.82rem;">${b.travels}</span>
+        </div>
+      </div>
+      <p style="font-size:0.85rem; margin-bottom:8px;">
+        <strong>Date:</strong> ${b.date} | <strong>Route:</strong> ${b.directionLabel}<br/>
+        <strong>Boarding:</strong> ${b.boardingStop} (${b.boardingTime})<br/>
+        <strong>Dropping:</strong> ${b.droppingStop} (${b.droppingTime})
+      </p>
+      <table style="margin-bottom:10px;">
+        <thead><tr><th>Passenger</th><th>Gender/Age</th><th>Type</th><th>Seat</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p style="font-size:0.86rem;">
+        <strong>Total Fare:</strong> ₹${b.fare} &nbsp;|&nbsp; <strong>Payment:</strong> ${b.payStatus} (${b.payMode})<br/>
+        <strong>UPI ID:</strong> ${BUSINESS.upiId}<br/>
+        <span style="font-size:0.74rem; word-break:break-all; color:#0f4c81;">${upiLink}</span>
+      </p>
+    </div>`;
+}
+
+function printTicketSlip(bookingId) {
+  const bookings = loadData(STORAGE_KEYS.bookings, []);
+  const b = bookings.find(x => x.id === bookingId);
+  if (!b) return;
+  const win = window.open("", "_blank", "width=750,height=650");
+  win.document.write(`<html><head><title>Ticket ${b.id}</title><style>
+    body{font-family:sans-serif;padding:20px;} table{width:100%;border-collapse:collapse;margin:10px 0;}
+    th,td{border:1px solid #333;padding:6px;text-align:left;font-size:13px;}
+  </style></head><body>${renderTicketSlipHTML(b)}<script>window.onload=function(){window.print();}</script></body></html>`);
+  win.document.close();
+}
+
+function renderDashboard() {
+  const bookings = loadData(STORAGE_KEYS.bookings, []).filter(b => b.status === "CONFIRMED");
+  const totalSleeper = bookings.reduce((s, b) => s + (b.sleeperCount || 0), 0);
+  const totalSeater = bookings.reduce((s, b) => s + (b.seaterCount || 0), 0);
+  const totalFare = bookings.reduce((s, b) => s + Number(b.fare || 0), 0);
+  const paidCount = bookings.filter(b => b.payStatus === "Paid").length;
+
+  document.getElementById("dashboardStats").innerHTML = `
+    <div class="stat-box"><div class="val">${bookings.length}</div><div class="lbl">Confirmed Bookings</div></div>
+    <div class="stat-box"><div class="val">${totalSleeper} Sl / ${totalSeater} St</div><div class="lbl">Sleeper vs Seater Seats</div></div>
+    <div class="stat-box"><div class="val">₹${totalFare}</div><div class="lbl">Total Ticket Value</div></div>
+    <div class="stat-box"><div class="val">${paidCount} / ${bookings.length}</div><div class="lbl">Paid Bookings</div></div>
+  `;
+
+  const tbody = document.getElementById("confirmedBookingsTable");
+  if (!bookings.length) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#64748b;">No confirmed bookings yet.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = bookings.map(b => {
+    const seatsHtml = b.passengers.map(p =>
+      `<div><span class="badge ${p.seatType === "Sleeper" ? "badge-sleeper" : "badge-seater"}">${p.seatType}</span> <strong>${p.seatNo}</strong> (${p.name})</div>`
+    ).join("");
+    const payBadge = `<span class="badge ${b.payStatus === "Paid" ? "badge-paid" : "badge-unpaid"}">${b.payStatus}</span> <small>(${b.payMode})</small>`;
+
+    return `<tr>
+      <td><strong>${b.id}</strong></td>
+      <td>${b.date}<br/><small>${b.directionLabel}</small></td>
+      <td>${b.travels}</td>
+      <td>${b.customerName}<br/><small>${b.mobile}</small></td>
+      <td><small><strong>In:</strong> ${b.boardingStop} (${b.boardingTime})<br/><strong>Out:</strong> ${b.droppingStop} (${b.droppingTime})</small></td>
+      <td>${seatsHtml}</td>
+      <td><strong>₹${b.fare}</strong><br/>${payBadge}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-outline btn-sm" onclick="showBookingConfirmationModalById('${b.id}')">💬 WA / PDF</button>
+        <button class="btn btn-danger btn-sm" onclick="cancelBooking('${b.id}')">Cancel</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+function showBookingConfirmationModalById(id) {
+  const b = loadData(STORAGE_KEYS.bookings, []).find(x => x.id === id);
+  if (b) showBookingConfirmationModal(b);
+}
+
+function cancelBooking(id) {
+  if (!confirm(`Cancel ticket ${id}?`)) return;
+  const bookings = loadData(STORAGE_KEYS.bookings, []);
+  const target = bookings.find(b => b.id === id);
+  if (target) target.status = "CANCELLED";
+  saveData(STORAGE_KEYS.bookings, bookings);
+  renderDashboard();
+  renderQuotaSummary();
+  renderReports();
+}
+
+function updatePendingBadge() {
+  const reqs = loadData(STORAGE_KEYS.requests, []);
+  const el = document.getElementById("pendingBadgeCount");
+  if (el) el.textContent = reqs.length;
+}
+
+function renderPendingRequests() {
+  updatePendingBadge();
+  const reqs = loadData(STORAGE_KEYS.requests, []);
+  const wrap = document.getElementById("pendingRequestsList");
+  if (!reqs.length) {
+    wrap.innerHTML = `<p style="color:#64748b;">No pending passenger requests.</p>`;
+    return;
+  }
+
+  wrap.innerHTML = reqs.map(r => {
+    const pList = r.passengers.map(p =>
+      `<span class="badge ${p.seatType === "Sleeper" ? "badge-sleeper" : "badge-seater"}">${p.seatType}</span> ${p.name} (${p.gender}, ${p.age}y)`
+    ).join(" &bull; ");
+    return `
+      <div class="passenger-card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <strong>${r.id} — ${r.contactName} (${r.mobile})</strong>
+          <span><strong>Date:</strong> ${r.date} | <strong>Route:</strong> ${r.directionLabel}</span>
+        </div>
+        <p style="font-size:0.84rem; margin-bottom:6px;">
+          <strong>Boarding:</strong> ${r.boardingStop} (${r.boardingTime}) &rarr; <strong>Dropping:</strong> ${r.droppingStop} (${r.droppingTime})<br/>
+          <strong>Requested:</strong> Sleeper: ${r.sleeperCount}, Seater: ${r.seaterCount}
+        </p>
+        <p style="font-size:0.82rem; margin-bottom:10px;">${pList}</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="prefillDirectFromRequest('${r.id}')">Seat &amp; Confirm in Direct Tab</button>
+          <button class="btn btn-outline btn-sm" onclick="dismissRequest('${r.id}')">Dismiss</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function prefillDirectFromRequest(reqId) {
+  const reqs = loadData(STORAGE_KEYS.requests, []);
+  const r = reqs.find(x => x.id === reqId);
+  if (!r) return;
+  switchAgentTab("direct");
+  document.getElementById("dirDate").value = r.date;
+  document.getElementById("dirDirection").value = r.direction;
+  onDirectDirectionChange();
+  document.getElementById("dirMobile").value = r.mobile;
+  document.getElementById("dirCustomerName").value = r.contactName;
+  document.getElementById("dirSleeperCount").value = String(Math.min(6, r.sleeperCount || 0));
+  document.getElementById("dirSeaterCount").value = String(Math.min(6, r.seaterCount || 0));
+  renderDirectPassengerSeats();
+
+  const nameInputs = [...document.querySelectorAll(".dir-p-name")];
+  const genderInputs = [...document.querySelectorAll(".dir-p-gender")];
+  const ageInputs = [...document.querySelectorAll(".dir-p-age")];
+  r.passengers.forEach((p, idx) => {
+    if (nameInputs[idx]) nameInputs[idx].value = p.name;
+    if (genderInputs[idx]) genderInputs[idx].value = p.gender;
+    if (ageInputs[idx]) ageInputs[idx].value = p.age;
+  });
+}
+
+function dismissRequest(reqId) {
+  const reqs = loadData(STORAGE_KEYS.requests, []).filter(x => x.id !== reqId);
+  saveData(STORAGE_KEYS.requests, reqs);
+  renderPendingRequests();
+}
+
+function saveQuotaRange(e) {
+  e.preventDefault();
+  const travels = document.getElementById("qTravels").value;
+  const direction = document.getElementById("qDirection").value;
+  const fromVal = document.getElementById("qFromDate").value;
+  const toVal = document.getElementById("qToDate").value;
+  const sleeper = parseInt(document.getElementById("qSleeper").value || "0", 10);
+  const seater = parseInt(document.getElementById("qSeater").value || "0", 10);
+
+  if (toVal < fromVal) {
+    alert("'To Date' must be on or after 'From Date'.");
+    return;
+  }
+
+  const quotas = loadData(STORAGE_KEYS.quotas, []);
+  let cur = new Date(fromVal + "T00:00:00");
+  const end = new Date(toVal + "T00:00:00");
+
+  while (cur <= end) {
+    const iso = cur.toISOString().split("T")[0];
+    const existingIdx = quotas.findIndex(q => q.date === iso && q.direction === direction && q.travels === travels);
+    const entry = { date: iso, direction, travels, sleeper, seater };
+    if (existingIdx >= 0) quotas[existingIdx] = entry;
+    else quotas.push(entry);
+    cur.setDate(cur.getDate() + 1);
+  }
+
+  saveData(STORAGE_KEYS.quotas, quotas);
+  renderQuotaSummary();
+  alert("Quota saved successfully.");
+}
+
+function renderQuotaSummary() {
+  const quotas = loadData(STORAGE_KEYS.quotas, []).sort((a, b) => a.date.localeCompare(b.date));
+  const bookings = loadData(STORAGE_KEYS.bookings, []).filter(b => b.status === "CONFIRMED");
+  const tbody = document.getElementById("quotaSummaryTable");
+
+  if (!quotas.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b;">No quotas configured yet.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = quotas.map(q => {
+    const matching = bookings.filter(b => b.date === q.date && b.direction === q.direction && b.travels === q.travels);
+    const bookedSl = matching.reduce((s, b) => s + (b.sleeperCount || 0), 0);
+    const bookedSt = matching.reduce((s, b) => s + (b.seaterCount || 0), 0);
+    return `<tr>
+      <td>${q.date}</td>
+      <td>${q.direction === "M2S" ? "Mumbai to Shirala" : "Shirala to Mumbai"}</td>
+      <td>${q.travels}</td>
+      <td>${bookedSl} / ${q.sleeper} / <strong>${q.sleeper - bookedSl}</strong></td>
+      <td>${bookedSt} / ${q.seater} / <strong>${q.seater - bookedSt}</strong></td>
+    </tr>`;
+  }).join("");
+}
+
+function getFilteredReportBookings() {
+  const date = document.getElementById("repDate").value;
+  const dir = document.getElementById("repDirection").value;
+  const travels = document.getElementById("repTravels").value;
+  return loadData(STORAGE_KEYS.bookings, []).filter(b =>
+    b.status === "CONFIRMED" &&
+    (!date || b.date === date) &&
+    (dir === "ALL" || b.direction === dir) &&
+    (travels === "ALL" || b.travels === travels)
+  );
+}
+
+function renderReports() {
+  const list = getFilteredReportBookings();
+  const sl = list.reduce((s, b) => s + (b.sleeperCount || 0), 0);
+  const st = list.reduce((s, b) => s + (b.seaterCount || 0), 0);
+  const cash = list.filter(b => b.payMode.includes("Cash")).reduce((s, b) => s + Number(b.fare || 0), 0);
+  const online = list.filter(b => b.payMode.includes("Online")).reduce((s, b) => s + Number(b.fare || 0), 0);
+
+  document.getElementById("reportSummaryCards").innerHTML = `
+    <div class="stat-box"><div class="val">${list.length}</div><div class="lbl">Bookings</div></div>
+    <div class="stat-box"><div class="val">${sl} / ${st}</div><div class="lbl">Sleeper / Seater</div></div>
+    <div class="stat-box"><div class="val">₹${online}</div><div class="lbl">Online (UPI/QR)</div></div>
+    <div class="stat-box"><div class="val">₹${cash}</div><div class="lbl">Offline (Cash)</div></div>
+  `;
+
+  const tbody = document.getElementById("reportTableBody");
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#64748b;">No records match selected filter.</td></tr>`;
+    return;
+  }
+
+  const rows = [];
+  list.forEach(b => {
+    b.passengers.forEach(p => {
+      rows.push(`<tr>
+        <td>${b.id}</td>
+        <td>${b.travels}</td>
+        <td>${b.directionLabel}</td>
+        <td>${p.name} (${p.gender}, ${p.age})</td>
+        <td><strong>${p.seatNo}</strong> [${p.seatType}]</td>
+        <td>${b.boardingStop} (${b.boardingTime})</td>
+        <td>${b.droppingStop} (${b.droppingTime})</td>
+        <td>₹${b.fare}</td>
+        <td>${b.payStatus} (${b.payMode})</td>
+      </tr>`);
+    });
+  });
+  tbody.innerHTML = rows.join("");
+}
+
+function copyManagerManifest() {
+  const list = getFilteredReportBookings();
+  const date = document.getElementById("repDate").value || todayISO();
+  if (!list.length) {
+    alert("No bookings for manifest.");
+    return;
+  }
+  const lines = [`🚌 *Manager Manifest — ${date}*`];
+  list.forEach(b => {
+    b.passengers.forEach(p => {
+      lines.push(`• Seat *${p.seatNo}* (${p.seatType}) | ${p.name} (${p.gender},${p.age}) | Mob: ${b.mobile} | Board: ${b.boardingStop} [${b.boardingTime}] | ${b.travels}`);
+    });
+  });
+  copyTextRaw(lines.join("\n"));
+}
+
+function renderSettingsPanel() {
+  const fares = loadData(STORAGE_KEYS.fares, getDefaultFares());
+  const wrap = document.getElementById("agencyFareInputs");
+  wrap.innerHTML = AGENCIES.map(agency => {
+    const f = fares[agency] || { sleeper: 900, seater: 650 };
+    return `
+      <div class="passenger-card">
+        <strong>${agency}</strong>
+        <div class="grid-2" style="margin-top:6px;">
+          <div>
+            <label>Sleeper Fare (₹)</label>
+            <input type="number" id="fare-sl-${agency.replace(/\s+/g, "_")}" value="${f.sleeper}" min="0" required />
+          </div>
+          <div>
+            <label>Seater Fare (₹)</label>
+            <input type="number" id="fare-st-${agency.replace(/\s+/g, "_")}" value="${f.seater}" min="0" required />
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function saveAgencyFares(e) {
+  e.preventDefault();
+  const fares = {};
+  AGENCIES.forEach(agency => {
+    const key = agency.replace(/\s+/g, "_");
+    fares[agency] = {
+      sleeper: Number(document.getElementById(`fare-sl-${key}`).value || 0),
+      seater: Number(document.getElementById(`fare-st-${key}`).value || 0)
+    };
+  });
+  saveData(STORAGE_KEYS.fares, fares);
+  refreshDirectFareDefault();
+  alert("Agency fares saved.");
+}
+
+function changeAgentPin(e) {
+  e.preventDefault();
+  const cur = document.getElementById("curPinInput").value.trim();
+  const next = document.getElementById("newPinInput").value.trim();
+  const saved = loadData(STORAGE_KEYS.pin, "1234");
+  if (cur !== saved) {
+    alert("Current PIN is incorrect.");
+    return;
+  }
+  saveData(STORAGE_KEYS.pin, next);
+  document.getElementById("curPinInput").value = "";
+  document.getElementById("newPinInput").value = "";
+  alert("PIN updated.");
+}
+
+function openQrModal() {
+  const sampleUpi = `upi://pay?pa=${BUSINESS.upiId}&pn=${encodeURIComponent(BUSINESS.merchant)}&cu=INR`;
+  const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(sampleUpi)}`;
+  document.getElementById("actionModalTitle").textContent = "UPI Payment QR Code";
+  document.getElementById("actionModalBody").innerHTML = `
+    <div style="text-align:center;">
+      <p style="margin-bottom:8px;"><strong>${BUSINESS.merchant}</strong><br/>UPI ID: <code>${BUSINESS.upiId}</code></p>
+      <img src="${qrSrc}" alt="UPI QR Code" style="border:1px solid #cbd5e1; border-radius:8px; padding:8px; background:#fff;" />
+      <div style="margin-top:12px; display:flex; justify-content:center; gap:8px;">
+        <a href="${qrSrc}" download="Aditya-Kirana-UPI-QR.png" class="btn btn-primary btn-sm">⬇️ Download QR</a>
+        <button type="button" class="btn btn-outline btn-sm" onclick="copyTextRaw('${BUSINESS.upiId}')">📋 Copy UPI ID</button>
+      </div>
+    </div>`;
+  openModal("actionModal");
+}
+
+function exportBackupJSON() {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    pin: loadData(STORAGE_KEYS.pin, "1234"),
+    fares: loadData(STORAGE_KEYS.fares, getDefaultFares()),
+    bookings: loadData(STORAGE_KEYS.bookings, []),
+    requests: loadData(STORAGE_KEYS.requests, []),
+    quotas: loadData(STORAGE_KEYS.quotas, [])
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `bus-booking-backup-${todayISO()}.json`;
+  a.click();
+}
+
+function restoreBackupJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (data.pin) saveData(STORAGE_KEYS.pin, data.pin);
+      if (data.fares) saveData(STORAGE_KEYS.fares, data.fares);
+      if (Array.isArray(data.bookings)) saveData(STORAGE_KEYS.bookings, data.bookings);
+      if (Array.isArray(data.requests)) saveData(STORAGE_KEYS.requests, data.requests);
+      if (Array.isArray(data.quotas)) saveData(STORAGE_KEYS.quotas, data.quotas);
+      alert("Backup restored.");
+      initAgentWorkspace();
+    } catch {
+      alert("Invalid JSON file.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function exportCSV() {
+  const list = getFilteredReportBookings();
+  const headers = ["BookingID", "Date", "Direction", "Travels", "PassengerName", "Gender", "Age", "SeatType", "SeatNo", "Boarding", "BoardingTime", "Dropping", "DroppingTime", "Fare", "PayStatus", "PayMode", "Mobile"];
+  const lines = [headers.join(",")];
+  list.forEach(b => {
+    b.passengers.forEach(p => {
+      const vals = [b.id, b.date, b.directionLabel, b.travels, p.name, p.gender, p.age, p.seatType, p.seatNo, b.boardingStop, b.boardingTime, b.droppingStop, b.droppingTime, b.fare, b.payStatus, b.payMode, b.mobile]
+        .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
+      lines.push(vals.join(","));
+    });
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `bus-report-${todayISO()}.csv`;
+  a.click();
+}
+
+function copyBookingLink() {
+  copyTextRaw(window.location.href);
+}
+
+function shareBookingLinkWhatsApp() {
+  const txt = `🚌 *Bus Seat Booking Request*\nBook your Mumbai ↔ Shirala bus seat request here:\n${window.location.href}\n\nContact: ${BUSINESS.agentName} (${BUSINESS.phone})`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
+}
+
+function copyTextRaw(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => alert("Copied to clipboard."));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    alert("Copied to clipboard.");
+  }
+}
+
+function openModal(id) { document.getElementById(id).classList.add("show"); }
+function closeModal(id) { document.getElementById(id).classList.remove("show"); }
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("pubDate").value = todayISO();
+  setPublicDirection("M2S");
+  renderPublicPassengers();
+  updatePendingBadge();
+});
+</script>
+</body>
+</html>
